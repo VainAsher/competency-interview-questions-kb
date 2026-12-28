@@ -10,19 +10,19 @@ best practice.
 
 | ID | Title | Topic | Tier | Market | Version | Status | Confidence | Path |
 |----|-------|-------|------|--------|---------|--------|------------|------|
-| competencies-foundation | Competency-Based Interviewing: Competency Families & Question Mapping | Competency families & question mapping | 1 | UK, EU | 1.0.0 | frozen | Medium | `docs/01-competencies/competencies-foundation.md` |
-| techniques-foundation | Answer Frameworks & Techniques: STAR and Beyond | Answer frameworks | 1 | UK, EU | 1.0.0 | frozen | Medium | `docs/02-techniques/techniques-foundation.md` |
-| uk-frameworks-foundation | UK Competency Frameworks: The Landscape | UK competency frameworks landscape | 1 | UK | 1.0.0 | frozen | Medium | `docs/03-uk-frameworks/uk-frameworks-foundation.md` |
+| competencies-foundation | Competency-Based Interviewing: Competency Families & Question Mapping | Competency families & question mapping | 1 | UK, EU | 1.0.1 | frozen | Medium | `docs/01-competencies/competencies-foundation.md` |
+| techniques-foundation | Answer Frameworks & Techniques: STAR and Beyond | Answer frameworks | 1 | UK, EU | 1.0.1 | frozen | Medium | `docs/02-techniques/techniques-foundation.md` |
+| uk-frameworks-foundation | UK Competency Frameworks: The Landscape | UK competency frameworks landscape | 1 | UK | 1.0.1 | frozen | Medium | `docs/03-uk-frameworks/uk-frameworks-foundation.md` |
 | eu-frameworks-foundation | EU Competency Frameworks: EPSO & the EU Institutions | EU competency frameworks landscape | 1 | EU | 1.0.0 | frozen | Medium | `docs/04-eu-frameworks/eu-frameworks-foundation.md` |
-| formats-foundation | Interview Formats & Assessment Methods | Interview formats & assessment methods | 1 | UK, EU | 1.0.0 | frozen | Medium | `docs/05-formats/formats-foundation.md` |
+| formats-foundation | Interview Formats & Assessment Methods | Interview formats & assessment methods | 1 | UK, EU | 1.0.1 | frozen | Medium | `docs/05-formats/formats-foundation.md` |
 | best-practice-foundation | Interview Best Practice: Preparation, Pitfalls & Scoring Insight | Preparation strategy & pitfalls | 1 | UK, EU | 1.0.0 | frozen | Medium | `docs/06-best-practice/best-practice-foundation.md` |
-| teamwork-collaboration | Teamwork & Collaboration: Question Bank & Answer Guidance | Teamwork & collaboration | 2 | UK, EU | 1.0.0 | frozen | Medium | `docs/01-competencies/teamwork-collaboration.md` |
-| communication-influencing | Communication & Influencing: Question Bank & Answer Guidance | Communication & influencing | 2 | UK, EU | 1.0.0 | frozen | Medium | `docs/01-competencies/communication-influencing.md` |
-| leadership-management | Leadership & Managing Others: Question Bank & Answer Guidance | Leadership & managing others | 2 | UK, EU | 1.0.0 | frozen | Medium | `docs/01-competencies/leadership-management.md` |
+| teamwork-collaboration | Teamwork & Collaboration: Question Bank & Answer Guidance | Teamwork & collaboration | 2 | UK, EU | 1.0.1 | frozen | Medium | `docs/01-competencies/teamwork-collaboration.md` |
+| communication-influencing | Communication & Influencing: Question Bank & Answer Guidance | Communication & influencing | 2 | UK, EU | 1.0.1 | frozen | Medium | `docs/01-competencies/communication-influencing.md` |
+| leadership-management | Leadership & Managing Others: Question Bank & Answer Guidance | Leadership & managing others | 2 | UK, EU | 1.0.1 | frozen | Medium | `docs/01-competencies/leadership-management.md` |
 | problem-solving-decision-making | Problem-Solving, Analysis & Decision-Making: Question Bank & Answer Guidance | Problem-solving & decision-making | 2 | UK, EU | 1.0.0 | frozen | Medium | `docs/01-competencies/problem-solving-decision-making.md` |
 | delivering-results-planning | Delivering Results, Planning & Organising: Question Bank & Answer Guidance | Delivering results & planning | 2 | UK, EU | 1.0.0 | frozen | Medium | `docs/01-competencies/delivering-results-planning.md` |
-| resilience-adaptability | Resilience, Adaptability & Working Under Pressure: Question Bank & Answer Guidance | Resilience & adaptability | 2 | UK, EU | 1.0.0 | frozen | Medium | `docs/01-competencies/resilience-adaptability.md` |
-| integrity-values-ethics | Integrity, Values & Ethical Behaviour: Question Bank & Answer Guidance | Integrity & values | 2 | UK, EU | 1.0.0 | frozen | Medium | `docs/01-competencies/integrity-values-ethics.md` |
+| resilience-adaptability | Resilience, Adaptability & Working Under Pressure: Question Bank & Answer Guidance | Resilience & adaptability | 2 | UK, EU | 1.0.1 | frozen | Medium | `docs/01-competencies/resilience-adaptability.md` |
+| integrity-values-ethics | Integrity, Values & Ethical Behaviour: Question Bank & Answer Guidance | Integrity & values | 2 | UK, EU | 1.0.1 | frozen | Medium | `docs/01-competencies/integrity-values-ethics.md` |
 | customer-stakeholder-service | Customer Service & Stakeholder Management: Question Bank & Answer Guidance | Customer & stakeholder focus | 2 | UK, EU | 1.0.1 | frozen | Medium | `docs/01-competencies/customer-stakeholder-service.md` |
 | uk-civil-service-success-profiles | Civil Service Success Profiles: The Complete Guide | Success Profiles end-to-end | 3 | UK | 1.0.0 | frozen | High | `docs/03-uk-frameworks/uk-civil-service-success-profiles.md` |
 | uk-civil-service-behaviour-questions | Civil Service Behaviours: Question Bank by Behaviour and Grade | Civil Service behaviour questions | 3 | UK | 1.0.0 | frozen | Medium | `docs/03-uk-frameworks/uk-civil-service-behaviour-questions.md` |

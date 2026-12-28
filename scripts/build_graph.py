@@ -16,8 +16,8 @@ Writes to exports/:
   - capability-matrix.json  same, structured
   - coverage.md             topic / market / instrument / confidence summary
 
-Also acts as a cross-reference validator: exits non-zero if a knowledge-graph
-edge points at an id that is neither a real document nor listed as (planned).
+Checks catalogue IDs, versions, status and confidence against article metadata.
+Validation failures leave previously generated exports untouched.
 
 Usage:  python scripts/build_graph.py
 """
@@ -53,7 +53,7 @@ PLANNED_RE = re.compile(r"\(planned\)")
 def parse_index_documents(text: str) -> dict[str, dict]:
     nodes: dict[str, dict] = {}
     in_docs = False
-    for line in text.splitlines():
+    for lineno, line in enumerate(text.splitlines(), 1):
         if line.startswith("## Documents"):
             in_docs = True
             continue
@@ -64,6 +64,8 @@ def parse_index_documents(text: str) -> dict[str, dict]:
             if len(cells) < 9 or cells[0] in ("ID", "") or set(cells[0]) <= {"-"}:
                 continue
             nid, title, topic, tier, juris, version, status, conf, path = cells[:9]
+            if nid in nodes:
+                raise ValueError(f"{INDEX}:{lineno}: duplicate document ID {nid!r}")
             nodes[nid] = {
                 "id": nid, "title": title, "topic": topic, "tier": tier,
                 "market": juris, "version": version, "status": status,
@@ -73,19 +75,32 @@ def parse_index_documents(text: str) -> dict[str, dict]:
 
 
 def enrich_from_front_matter(nodes: dict[str, dict]) -> list[str]:
-    warnings: list[str] = []
+    errors: list[str] = []
     for nid, n in nodes.items():
         p = ROOT / n["path"]
-        if not p.exists():
-            warnings.append(f"index lists {nid} but file missing: {n['path']}")
+        if not p.is_file():
+            errors.append(f"index lists {nid} but file missing: {n['path']}")
             continue
         m = FM_RE.match(p.read_text(encoding="utf-8"))
-        fm = yaml.safe_load(m.group(1)) if m else {}
+        try:
+            fm = yaml.safe_load(m.group(1)) if m else None
+        except yaml.YAMLError as exc:
+            errors.append(f"{p}: invalid YAML front matter: {exc}")
+            continue
+        if not isinstance(fm, dict):
+            errors.append(f"{p}: missing or invalid front matter mapping")
+            continue
+        for key in ("id", "version", "status", "confidence"):
+            if fm.get(key) is None or str(fm[key]) != n[key]:
+                errors.append(
+                    f"{p}: {key} mismatch: {INDEX} has {n[key]!r}, "
+                    f"front matter has {fm.get(key)!r}"
+                )
         for f in ("category", "document_type", "review_due", "created"):
             n[f] = fm.get(f)
         rel = fm.get("related") or []
         n["related"] = [r for r in rel if isinstance(r, str)]
-    return warnings
+    return errors
 
 
 # ── Parse the knowledge-graph edges ──────────────────────────────────────────
@@ -220,11 +235,23 @@ def write_coverage(nodes: dict[str, dict], edges: list[dict]) -> None:
 
 def main() -> int:
     text = INDEX.read_text(encoding="utf-8")
-    nodes = parse_index_documents(text)
-    warnings = enrich_from_front_matter(nodes)
+    try:
+        nodes = parse_index_documents(text)
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+    errors = enrich_from_front_matter(nodes)
     known = set(nodes)
     edges, skipped = parse_kg_edges(text, known)
     merge_related_edges(nodes, edges, known)
+
+    problems = [e for e in edges if e["target"] == "unknown"]
+    for e in problems:
+        print(f"DANGLING edge: {e['from']} -> {e['to']} (not a doc, not marked planned)", file=sys.stderr)
+    for error in errors:
+        print(f"ERROR: {error}", file=sys.stderr)
+    if problems or errors:
+        return 1
 
     OUT.mkdir(exist_ok=True)
     write_json(OUT / "knowledge-graph.json",
@@ -237,14 +264,9 @@ def main() -> int:
           f"(known->known: {sum(1 for e in edges if e['target']=='known')})")
     print(f"Wrote exports/: knowledge-graph.json/.mmd, capability-matrix.csv/.json, coverage.md")
 
-    problems = [e for e in edges if e["target"] == "unknown"]
-    for e in problems:
-        print(f"DANGLING edge: {e['from']} -> {e['to']} (not a doc, not marked planned)")
-    for w in warnings:
-        print(f"WARN: {w}")
     if skipped:
         print(f"(skipped {len(skipped)} group/non-source KG line(s))")
-    return 1 if (problems or warnings) else 0
+    return 0
 
 
 if __name__ == "__main__":
